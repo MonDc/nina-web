@@ -38,6 +38,39 @@ h1 {
     font-weight: 600;
 }
 
+.difficulty-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.select {
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: var(--board-size);
+    max-width: 100%;
+    justify-content: space-between;
+}
+
+#timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.1rem;
+    font-weight: 600;
+    min-width: 3.5rem;
+}
+
 .board {
     width: var(--board-size);
     height: var(--board-size);
@@ -96,6 +129,47 @@ h1 {
     color: #d93025;
 }
 
+.cell.notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    align-items: center;
+    justify-items: center;
+    line-height: 1;
+}
+
+.cell.notes span {
+    font-size: calc(var(--cell-size) * 0.26);
+    color: #666;
+}
+
+.cell.win {
+    background: #e6f4ea;
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+    width: var(--board-size);
+    max-width: 100%;
+}
+
+.num-btn {
+    min-height: 48px;
+    font-size: 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.num-btn:active {
+    background: #e8f0fe;
+}
+
 .controls {
     display: flex;
     gap: 0.5rem;
@@ -118,6 +192,13 @@ h1 {
     max-width: 160px;
 }
 
+.btn.small {
+    min-height: 40px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    flex: 0 1 auto;
+}
+
 .btn:active {
     background: #eee;
 }
@@ -129,5 +210,9 @@ h1 {
 
     .cell:hover {
         background: #f8f8f8;
+    }
+
+    .num-btn:hover {
+        background: #f0f0f0;
     }
 }

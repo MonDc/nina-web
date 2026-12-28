@@ -12,11 +12,26 @@
 <body>
     <main class="app">
         <h1>Nina Sudoku</h1>
+        <div id="difficulty-bar" class="difficulty-bar">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" class="select">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+        <div id="status-bar" class="status-bar">
+            <span id="timer">00:00</span>
+            <button id="notes-toggle" class="btn small">Notes: Off</button>
+            <button id="undo" class="btn small">Undo</button>
+        </div>
         <div id="board" class="board" aria-label="Sudoku board"></div>
+        <div id="numpad" class="numpad"></div>
         <div id="controls" class="controls">
             <button id="new-game" class="btn">New Game</button>
             <button id="check" class="btn">Check</button>
             <button id="hint" class="btn">Hint</button>
+            <button id="erase" class="btn">Erase</button>
         </div>
     </main>
     <script src="engine.js"></script>
