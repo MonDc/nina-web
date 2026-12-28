@@ -4,30 +4,16 @@ const checkBtn = document.getElementById("check");
 const hintBtn = document.getElementById("hint");
 
 let board = [];
+let solution = [];
 let fixed = [];
 let selected = null;
+let difficulty = "medium";
 
 function newBoard() {
-  board = Array.from({ length: 9 }, () => Array(9).fill(0));
-  fixed = Array.from({ length: 9 }, () => Array(9).fill(false));
-  // placeholder puzzle (will be replaced by generator later)
-  const puzzle = [
-    [5,3,0,0,7,0,0,0,0],
-    [6,0,0,1,9,5,0,0,0],
-    [0,9,8,0,0,0,0,6,0],
-    [8,0,0,0,6,0,0,0,3],
-    [4,0,0,8,0,3,0,0,1],
-    [7,0,0,0,2,0,0,0,6],
-    [0,6,0,0,0,0,2,8,0],
-    [0,0,0,4,1,9,0,0,5],
-    [0,0,0,0,8,0,0,7,9]
-  ];
-  for (let r = 0; r < 9; r++) {
-    for (let c = 0; c < 9; c++) {
-      board[r][c] = puzzle[r][c];
-      fixed[r][c] = puzzle[r][c] !== 0;
-    }
-  }
+  const { puzzle, solution: sol } = NinaEngine.generatePuzzle(difficulty);
+  board = puzzle.map(row => row.slice());
+  solution = sol;
+  fixed = puzzle.map(row => row.map(v => v !== 0));
   selected = null;
   render();
 }
@@ -69,54 +55,19 @@ function clearCell() {
 }
 
 function checkBoard() {
-  // placeholder: just highlight conflicts
-  const conflicts = new Set();
-  for (let r = 0; r < 9; r++) {
-    for (let c = 0; c < 9; c++) {
-      const v = board[r][c];
-      if (!v) continue;
-      if (hasConflict(r, c, v)) conflicts.add(`${r},${c}`);
-    }
-  }
+  const { conflicts } = NinaEngine.validate(board);
   render();
-  conflicts.forEach(key => {
-    const [r, c] = key.split(",").map(Number);
+  conflicts.forEach(([r, c]) => {
     const idx = r * 9 + c;
     boardEl.children[idx].classList.add("error");
   });
 }
 
-function hasConflict(r, c, v) {
-  for (let i = 0; i < 9; i++) {
-    if (i !== c && board[r][i] === v) return true;
-    if (i !== r && board[i][c] === v) return true;
-  }
-  const br = Math.floor(r / 3) * 3;
-  const bc = Math.floor(c / 3) * 3;
-  for (let i = 0; i < 3; i++) {
-    for (let j = 0; j < 3; j++) {
-      const rr = br + i, cc = bc + j;
-      if ((rr !== r || cc !== c) && board[rr][cc] === v) return true;
-    }
-  }
-  return false;
-}
-
 function hint() {
-  // placeholder: fill first empty cell with a valid number
-  for (let r = 0; r < 9; r++) {
-    for (let c = 0; c < 9; c++) {
-      if (board[r][c] === 0) {
-        for (let n = 1; n <= 9; n++) {
-          if (!hasConflict(r, c, n)) {
-            board[r][c] = n;
-            render();
-            return;
-          }
-        }
-      }
-    }
-  }
+  const h = NinaEngine.getHint(board, solution);
+  if (!h) return;
+  board[h.r][h.c] = h.value;
+  render();
 }
 
 document.addEventListener("keydown", (e) => {
