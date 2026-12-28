@@ -23,8 +23,8 @@ let gameWon = false;
 
 const STORAGE_KEY = "nina-sudoku-state";
 
-function newBoard() {
-  const { puzzle, solution: sol } = NinaEngine.generatePuzzle(difficulty);
+async function newBoard() {
+  const { puzzle, solution: sol } = await NinaAPI.newGame(difficulty);
   board = puzzle.map(row => row.slice());
   solution = sol;
   fixed = puzzle.map(row => row.map(v => v !== 0));
@@ -115,8 +115,8 @@ function undo() {
   saveState();
 }
 
-function checkBoard() {
-  const { conflicts } = NinaEngine.validate(board);
+async function checkBoard() {
+  const { conflicts } = await NinaAPI.check(board);
   render();
   conflicts.forEach(([r, c]) => {
     const idx = r * 9 + c;
@@ -124,10 +124,10 @@ function checkBoard() {
   });
 }
 
-function hint() {
+async function hint() {
   if (gameWon) return;
-  const h = NinaEngine.getHint(board, solution);
-  if (!h) return;
+  const h = await NinaAPI.hint(board, solution);
+  if (!h || h.hint === null) return;
   pushHistory();
   board[h.r][h.c] = h.value;
   notes[h.r][h.c].clear();
@@ -187,7 +187,7 @@ function saveState() {
       seconds,
       gameWon
     }));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function loadState() {
