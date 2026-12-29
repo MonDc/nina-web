@@ -1,14 +1,20 @@
-const API_BASE = "http://192.168.178.25:8080";
+const API_BASE = "https://uncomprehendingly-unmiscible-charlette.ngrok-free.dev";
 
 window.NinaAPI = {
     async newGame(difficulty) {
-        const r = await fetch(`${API_BASE}/new?difficulty=${difficulty}`, { method: "POST" });
+        const r = await fetch(`${API_BASE}/new?difficulty=${difficulty}`, {
+            method: "POST",
+            headers: { "ngrok-skip-browser-warning": "true" }
+        });
         return r.json();
     },
     async check(board) {
         const r = await fetch(`${API_BASE}/check`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true"
+            },
             body: JSON.stringify({ board })
         });
         return r.json();
@@ -16,7 +22,10 @@ window.NinaAPI = {
     async hint(board, solution) {
         const r = await fetch(`${API_BASE}/hint`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true"
+            },
             body: JSON.stringify({ board, solution })
         });
         return r.json();
