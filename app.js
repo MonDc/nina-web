@@ -45,6 +45,10 @@ function render() {
       cell.className = "cell";
       cell.dataset.r = r;
       cell.dataset.c = c;
+
+      if (c % 3 === 2 && c !== 8) cell.classList.add("thick-right");
+      if (r % 3 === 2 && r !== 8) cell.classList.add("thick-bottom");
+
       if (fixed[r][c]) cell.classList.add("fixed");
       else cell.classList.add("editable");
       if (selected && selected.r === r && selected.c === c) cell.classList.add("selected");

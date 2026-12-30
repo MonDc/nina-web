@@ -78,9 +78,10 @@ h1 {
     grid-template-columns: repeat(9, 1fr);
     grid-template-rows: repeat(9, 1fr);
     background: #fff;
-    border: 2px solid #333;
+    border: 3px solid #222;
     border-radius: 4px;
     touch-action: manipulation;
+    overflow: hidden;
 }
 
 .cell {
@@ -95,21 +96,12 @@ h1 {
     background: #fff;
 }
 
-.cell:nth-child(9n) {
-    border-right: 2px solid #333;
+.cell.thick-right {
+    border-right: 3px solid #222;
 }
 
-.cell:nth-child(n+73) {
-    border-bottom: 2px solid #333;
-}
-
-.cell:nth-child(9n+1) {
-    border-left: 2px solid #333;
-}
-
-.cell:nth-child(9n+3),
-.cell:nth-child(9n+6) {
-    border-right: 2px solid #333;
+.cell.thick-bottom {
+    border-bottom: 3px solid #222;
 }
 
 .cell.fixed {
